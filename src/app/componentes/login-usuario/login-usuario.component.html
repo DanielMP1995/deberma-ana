@@ -2,7 +2,6 @@
   <h2 style="text-align: center; font-size: 2rem; color: #e65100; margin-bottom: 30px;">Iniciar Sesión Ninja</h2>
 
   <form [formGroup]="loginForm" (ngSubmit)="iniciarSesion()" style="display: flex; flex-direction: column; gap: 20px;">
-
     <label style="color: #6d4c41; font-weight: 600;">Correo Electrónico</label>
     <input formControlName="email" type="email" placeholder="ejemplo@correo.com" 
       style="padding: 10px; border-radius: 8px; border: 2px solid #fdd835; outline: none;"
@@ -17,7 +16,6 @@
       style="background-color: #fdd835; color: #4e342e; font-weight: bold; padding: 12px; border-radius: 10px; border: none; cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: background-color 0.3s;">
       Iniciar Sesión
     </button>
-
   </form>
 
   <div *ngIf="mensaje" style="color: #e65100; margin-top: 10px; font-weight: bold; text-align: center;">

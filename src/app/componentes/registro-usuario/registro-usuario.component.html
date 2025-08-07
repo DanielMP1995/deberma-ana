@@ -1,0 +1,31 @@
+<section style="font-family: 'Segoe UI', sans-serif; background-color: #fdf6e3; padding: 40px 20px; box-sizing: border-box; max-width: 400px; margin: 40px auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(230, 81, 0, 0.3);">
+  <h2 style="text-align: center; font-size: 2rem; color: #e65100; margin-bottom: 30px;">Registro Ninja</h2>
+
+  <form [formGroup]="registroForm" (ngSubmit)="registrar()" style="display: flex; flex-direction: column; gap: 20px;">
+
+    <label style="color: #6d4c41; font-weight: 600;">Nombre</label>
+    <input formControlName="nombre" type="text" placeholder="Tu nombre" 
+      style="padding: 10px; border-radius: 8px; border: 2px solid #fdd835; outline: none;"
+      [class.invalid]="registroForm.get('nombre')?.invalid && registroForm.get('nombre')?.touched" />
+
+    <label style="color: #6d4c41; font-weight: 600;">Correo Electrónico</label>
+    <input formControlName="email" type="email" placeholder="ejemplo@correo.com" 
+      style="padding: 10px; border-radius: 8px; border: 2px solid #fdd835; outline: none;"
+      [class.invalid]="registroForm.get('email')?.invalid && registroForm.get('email')?.touched" />
+
+    <label style="color: #6d4c41; font-weight: 600;">Contraseña</label>
+    <input formControlName="password" type="password" placeholder="••••••" 
+      style="padding: 10px; border-radius: 8px; border: 2px solid #fdd835; outline: none;"
+      [class.invalid]="registroForm.get('password')?.invalid && registroForm.get('password')?.touched" />
+
+    <button type="submit" 
+      style="background-color: #fdd835; color: #4e342e; font-weight: bold; padding: 12px; border-radius: 10px; border: none; cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.2); transition: background-color 0.3s;">
+      Registrarse
+    </button>
+
+  </form>
+
+  <div *ngIf="mensaje" style="color: #e65100; margin-top: 10px; font-weight: bold; text-align: center;">
+    {{ mensaje }}
+  </div>
+</section>
